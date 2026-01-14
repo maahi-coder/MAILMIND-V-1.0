@@ -1,0 +1,599 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "functionCode": "// Clean and prepare email data\nreturn items.map(item => {\n  const email = item.json;\n  return {\n    json: {\n      id: email.id || '',\n      subject: email.subject || '',\n      text: email.snippet || '',\n      from: email.from || '',\n      threadId: email.threadId || '',\n      originalData: email\n    }\n  };\n});"
+      },
+      "id": "47505a4e-2cbf-49f4-9f02-9414081da592",
+      "name": "Function (Clean Email Data)",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -2288,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail (Fetch 100 Mails)').item.json.id }}",
+        "labelIds": [
+          "Label_1916016696021085748"
+        ]
+      },
+      "id": "b48d14eb-60fa-4350-b56c-bd3e96e1519b",
+      "name": "Gmail - Apply SPAM Label",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        -1728,
+        176
+      ],
+      "webhookId": "256abff1-9164-41cb-b774-ceda7773a03d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HP64vjkg0u7auihe",
+          "name": "maaahi"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail (Fetch 100 Mails)').item.json.id }}",
+        "labelIds": [
+          "Label_6479060693309992508"
+        ]
+      },
+      "id": "97b73606-c1b6-4cc9-be22-b685aa0fed09",
+      "name": "Gmail - Apply ENTERTAINMENT Label",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        -1728,
+        368
+      ],
+      "webhookId": "959f69dc-06b7-4407-a29d-433da981ba3f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HP64vjkg0u7auihe",
+          "name": "maaahi"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail (Fetch 100 Mails)').item.json.id }}",
+        "labelIds": [
+          "Label_8727996452234993960"
+        ]
+      },
+      "id": "33cebc86-82e5-47db-8a89-2fecc70213df",
+      "name": "Gmail - Apply NEWS Label",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        -1728,
+        560
+      ],
+      "webhookId": "5d1b08df-5134-4be5-8be6-1bc462e57666",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HP64vjkg0u7auihe",
+          "name": "maaahi"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail (Fetch 100 Mails)').item.json.id }}",
+        "labelIds": [
+          "Label_1"
+        ]
+      },
+      "id": "d446c793-6d1f-4aee-b322-0c6f1a264401",
+      "name": "Gmail - Apply GOOGLE Label",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        -1728,
+        752
+      ],
+      "webhookId": "c54ff8c0-c1b2-43ba-b99a-cc812aea200c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HP64vjkg0u7auihe",
+          "name": "maaahi"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail (Fetch 100 Mails)').item.json.id }}",
+        "labelIds": [
+          "Label_3681075644338790927"
+        ]
+      },
+      "id": "1ad5c801-4b2a-4f9b-851f-2dad052db39e",
+      "name": "Gmail - Apply LINKEDIN Label",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        -1728,
+        1136
+      ],
+      "webhookId": "a91139f5-49e0-4b1c-8410-f7bdf883322b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HP64vjkg0u7auihe",
+          "name": "maaahi"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "5fc1072d-5b71-4fe4-9b2b-0d3fc1b59e74",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -2000,
+        976
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5CINO3byp0OYM2o2",
+          "name": "krish"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "=Classify this email into exactly one category: SPAM, ENTERTAINMENT, NEWS, GOOGLE, PEOPLE, or LINKEDIN.\\n\\nEmail Subject: {{ $json.subject }}\\nFrom: {{ $json.from }}\\nContent Preview:{{ $json.text }}\\n\\nRespond with only the category name in uppercase.",
+        "categories": {
+          "categories": [
+            {
+              "category": "SPAM",
+              "description": "spam:\nfree\noffer\ndiscount\nwinner\nurgent\nmoney\nclick\nscam"
+            },
+            {
+              "category": "ENTERTAINMENT",
+              "description": "entertainment:\nmovie\nmusic\ntrailer\ncelebrity\nstreaming\npremiere\nconcert\nepisode\n"
+            },
+            {
+              "category": "NEWS",
+              "description": "news mail:\nbreaking\nnewsletter\nheadlines\nbulletin\ndigest\nreporter\npressroom\nalert"
+            },
+            {
+              "category": "GOOGLE",
+              "description": "google mail:\ngmail\ninbox\npromotions\nlabels\ncompose\nattachment\nverified\ngoogle"
+            },
+            {
+              "category": "PEOPLE",
+              "description": "from people:\npersonal\nfriend\nfamily\nforwarded\nreply\ncontact\ninvitation\nsignature\nmahenthiran0802@gmail.com"
+            },
+            {
+              "category": "LINKEDIN",
+              "description": "linked in:\nprofessional\nconnection\nrecruiter\nendorsement\nprofile\njobalert\nnetwork\nreferral"
+            },
+            {
+              "category": "LOOP ",
+              "description": "use this when no one emails is match "
+            }
+          ]
+        },
+        "options": {
+          "multiClass": false,
+          "fallback": "discard",
+          "enableAutoFixing": true,
+          "batching": {
+            "batchSize": 5
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        -2080,
+        656
+      ],
+      "id": "b01c58f3-c005-41d2-9944-8edfdca4ab71",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "batchSize": 100,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -1280,
+        576
+      ],
+      "id": "b0166101-4334-4e06-a872-ce168cf2f020",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "name": "Replace Me",
+      "typeVersion": 1,
+      "position": [
+        -1056,
+        928
+      ],
+      "id": "b3f1aa3c-1e4d-4478-a6d0-46350196c038"
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ $('Gmail (Fetch 100 Mails)').item.json.id }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -1504,
+        576
+      ],
+      "id": "2c0048d2-fbca-43b7-bf80-e6a00f1c46bc",
+      "name": "Mark a message as read",
+      "webhookId": "726d0dde-2099-455f-ad0a-005503a5f512",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HP64vjkg0u7auihe",
+          "name": "maaahi"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "18010fe6-f918-49bd-839b-2353d7650c69",
+              "name": "email",
+              "value": "=email sender address :{{ $json.From }}\n\nemail subject :{{ $json.Subject }}\n\nemail body :{{ $json.snippet }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2304,
+        960
+      ],
+      "id": "4e7dc24c-61eb-43de-b7bc-31d32f1e0c8b",
+      "name": "mail editer"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -2720,
+        736
+      ],
+      "id": "099216ef-241e-4b7d-9912-c032d8e28291",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HP64vjkg0u7auihe",
+          "name": "maaahi"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 1,
+        "simple": false,
+        "filters": {
+          "includeSpamTrash": true,
+          "readStatus": "unread"
+        },
+        "options": {}
+      },
+      "id": "9118be2e-3d84-48d1-b004-42a0e520d82b",
+      "name": "Gmail (Fetch 100 Mails)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        -2512,
+        736
+      ],
+      "webhookId": "36054bab-89a4-40a6-97c2-0d5bd4318182",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HP64vjkg0u7auihe",
+          "name": "maaahi"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -2096,
+        1056
+      ],
+      "id": "ee0ac19d-e43c-44e2-b3ea-1c21b6b6a597",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "Fffba2RbsACA7q8j",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail (Fetch 100 Mails)').item.json.id }}",
+        "labelIds": [
+          "Label_5206583238515562212"
+        ]
+      },
+      "id": "acc26e6e-1797-448e-9360-b74027c928f5",
+      "name": "Gmail - Apply PEOPLE Label",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        -1728,
+        944
+      ],
+      "webhookId": "6d3417a3-8e33-4908-a7bb-37e57c091eba",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HP64vjkg0u7auihe",
+          "name": "maaahi"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Function (Clean Email Data)": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail - Apply SPAM Label": {
+      "main": [
+        [
+          {
+            "node": "Mark a message as read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail - Apply ENTERTAINMENT Label": {
+      "main": [
+        [
+          {
+            "node": "Mark a message as read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail - Apply NEWS Label": {
+      "main": [
+        [
+          {
+            "node": "Mark a message as read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail - Apply GOOGLE Label": {
+      "main": [
+        [
+          {
+            "node": "Mark a message as read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail - Apply LINKEDIN Label": {
+      "main": [
+        [
+          {
+            "node": "Mark a message as read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Text Classifier": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Apply SPAM Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail - Apply ENTERTAINMENT Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail - Apply NEWS Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail - Apply GOOGLE Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail - Apply PEOPLE Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail - Apply LINKEDIN Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail - Apply PEOPLE Label",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Replace Me",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Replace Me",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace Me": {
+      "main": [
+        [
+          {
+            "node": "Gmail (Fetch 100 Mails)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark a message as read": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "mail editer": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Gmail (Fetch 100 Mails)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail (Fetch 100 Mails)": {
+      "main": [
+        [
+          {
+            "node": "mail editer",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Function (Clean Email Data)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Gmail - Apply PEOPLE Label": {
+      "main": [
+        [
+          {
+            "node": "Mark a message as read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "440153ab392519db90de0e0e9a1157d199314cea2dca15ebd54d4f2eadabcb78"
+  }
+}
